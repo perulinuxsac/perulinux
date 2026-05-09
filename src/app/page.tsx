@@ -10,14 +10,14 @@ const PARTNERS = [
 ];
 
 const SERVICES = [
-  { cat: "Cloud & Data Center", tag: "01", title: "Virtualización de servidores", desc: "Proxmox VE, VMware vSphere y SUSE Harvester. Migración desde entornos legacy con cero downtime.", stack: ["Proxmox", "VMware", "SUSE"] },
-  { cat: "Cloud & Data Center", tag: "02", title: "Respaldos empresariales", desc: "Bacula Enterprise y Proxmox Backup Server. Estrategias 3-2-1, retención y restauración granular.", stack: ["Bacula", "PBS"] },
-  { cat: "Servicios TI", tag: "03", title: "Correo corporativo", desc: "Implementación y migración de Zimbra y Zextras Carbonio. Antispam, archivado y alta disponibilidad.", stack: ["Zimbra", "Carbonio"] },
-  { cat: "Servicios TI", tag: "04", title: "Monitoreo de infraestructura", desc: "Zabbix con dashboards a medida, alertas multicanal y SLA reporting para data centers en producción.", stack: ["Zabbix"] },
-  { cat: "Seguridad", tag: "05", title: "Firewall y perímetro", desc: "pfSense, Sophos, Fortinet y Palo Alto. VPN site-to-site, segmentación y políticas Zero Trust.", stack: ["pfSense", "Fortinet", "Sophos"] },
-  { cat: "Seguridad", tag: "06", title: "Hacking ético", desc: "Pentesting interno y externo, hardening de servidores Linux y auditorías ISO 27001.", stack: ["Kali", "OWASP"] },
-  { cat: "Comunicaciones", tag: "07", title: "Telefonía IP", desc: "Centrales Issabel y Asterisk con teléfonos Yealink. Integración con CRM y grabación de llamadas.", stack: ["Issabel", "Yealink"] },
-  { cat: "Infraestructura", tag: "08", title: "Cableado estructurado", desc: "Diseño, certificación y tendido de redes Cat6/6A y fibra óptica. Categoría A/B/C según ANSI/TIA.", stack: ["Cat6A", "Fibra"] },
+  { cat: "Cloud & Data Center", tag: "01", href: "/servicios/virtualizacion", title: "Virtualización de servidores", desc: "Proxmox VE, VMware vSphere y SUSE Harvester. Migración desde entornos legacy con cero downtime.", stack: ["Proxmox", "VMware", "SUSE"] },
+  { cat: "Cloud & Data Center", tag: "02", href: "/servicios/respaldos", title: "Respaldos empresariales", desc: "Bacula Enterprise y Proxmox Backup Server. Estrategias 3-2-1, retención y restauración granular.", stack: ["Bacula", "PBS"] },
+  { cat: "Servicios TI", tag: "03", href: "/servicios/correo", title: "Correo corporativo", desc: "Implementación y migración de Zimbra y Zextras Carbonio. Antispam, archivado y alta disponibilidad.", stack: ["Zimbra", "Carbonio"] },
+  { cat: "Servicios TI", tag: "04", href: "/servicios/monitoreo", title: "Monitoreo de infraestructura", desc: "Zabbix con dashboards a medida, alertas multicanal y SLA reporting para data centers en producción.", stack: ["Zabbix"] },
+  { cat: "Seguridad", tag: "05", href: "/servicios/firewall", title: "Firewall y perímetro", desc: "pfSense, Sophos, Fortinet y Palo Alto. VPN site-to-site, segmentación y políticas Zero Trust.", stack: ["pfSense", "Fortinet", "Sophos"] },
+  { cat: "Seguridad", tag: "06", href: "/servicios/hacking", title: "Hacking ético", desc: "Pentesting interno y externo, hardening de servidores Linux y auditorías ISO 27001.", stack: ["Kali", "OWASP"] },
+  { cat: "Comunicaciones", tag: "07", href: "/servicios/telefonia", title: "Telefonía IP", desc: "Centrales Issabel y Asterisk con teléfonos Yealink. Integración con CRM y grabación de llamadas.", stack: ["Issabel", "Yealink"] },
+  { cat: "Infraestructura", tag: "08", href: "/servicios/cableado", title: "Cableado estructurado", desc: "Diseño, certificación y tendido de redes Cat6/6A y fibra óptica. Categoría A/B/C según ANSI/TIA.", stack: ["Cat6A", "Fibra"] },
 ];
 
 const COURSES = [
@@ -170,7 +170,7 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
             {SERVICES.map((s) => (
-              <div key={s.tag} className="relative flex flex-col min-h-[240px] p-6 bg-[#15161A] border border-white/[0.08] rounded-xl overflow-hidden hover:border-[#E8232E]/30 hover:-translate-y-0.5 transition-all duration-200">
+              <Link key={s.tag} href={s.href} className="relative flex flex-col min-h-[240px] p-6 bg-[#15161A] border border-white/[0.08] rounded-xl overflow-hidden hover:border-[#E8232E]/30 hover:-translate-y-0.5 transition-all duration-200">
                 <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#E8232E] to-transparent" />
                 <div className="flex justify-between mb-3.5">
                   <span className="font-mono text-[11px] text-[#E8232E] tracking-wider">//{s.tag}</span>
@@ -183,7 +183,7 @@ export default function HomePage() {
                     <span key={t} className="font-mono text-[10px] text-[#8A8D94] px-2 py-0.5 border border-white/[0.1] rounded-full tracking-wide">{t}</span>
                   ))}
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>
